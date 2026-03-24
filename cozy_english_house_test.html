@@ -1,0 +1,1493 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cozy English House – Placement Test</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --pink-100: #fff0f5;
+  --pink-200: #ffd6e7;
+  --pink-300: #ffb3cc;
+  --pink-400: #ff85aa;
+  --pink-500: #ff5c8a;
+  --pink-600: #e8345f;
+  --pink-dark: #c0254a;
+  --cream: #fff8f0;
+  --white: #ffffff;
+  --text-dark: #3d1a28;
+  --text-mid: #7a4060;
+  --text-light: #b07090;
+  --shadow-soft: 0 8px 32px rgba(255, 92, 138, 0.15);
+  --shadow-card: 0 4px 24px rgba(255, 92, 138, 0.12);
+  --shadow-btn: 0 4px 16px rgba(232, 52, 95, 0.35);
+  --radius-lg: 24px;
+  --radius-md: 16px;
+  --radius-sm: 12px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--pink-100);
+  color: var(--text-dark);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Decorative background blobs */
+body::before {
+  content: '';
+  position: fixed;
+  top: -120px; right: -120px;
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(255,179,204,0.45) 0%, transparent 70%);
+  pointer-events: none; z-index: 0;
+}
+body::after {
+  content: '';
+  position: fixed;
+  bottom: -100px; left: -100px;
+  width: 350px; height: 350px;
+  background: radial-gradient(circle, rgba(255,214,231,0.5) 0%, transparent 70%);
+  pointer-events: none; z-index: 0;
+}
+
+/* ===== SCREENS ===== */
+.screen { display: none; position: relative; z-index: 1; }
+.screen.active { display: block; }
+
+/* ===== HEADER / HERO ===== */
+.site-header {
+  background: linear-gradient(135deg, #fff0f5 0%, #ffd6e7 60%, #ffb3cc 100%);
+  padding: 28px 24px 20px;
+  text-align: center;
+  border-bottom: 2px solid var(--pink-300);
+  position: relative;
+  overflow: hidden;
+}
+.site-header::before {
+  content: '🏠';
+  position: absolute;
+  font-size: 120px;
+  opacity: 0.06;
+  top: -20px; right: 10px;
+}
+
+.logo-zone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+#logo-preview-img {
+  width: 72px; height: 72px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--pink-400);
+  box-shadow: var(--shadow-soft);
+  display: none;
+}
+.logo-placeholder {
+  width: 72px; height: 72px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--pink-300), var(--pink-400));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 32px;
+  box-shadow: var(--shadow-soft);
+  flex-shrink: 0;
+}
+
+.header-text h1 {
+  font-family: 'Quicksand', sans-serif;
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--pink-dark);
+  letter-spacing: -0.3px;
+}
+.header-text p {
+  font-size: 13px;
+  color: var(--text-mid);
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+/* ===== LOGO UPLOAD (settings strip) ===== */
+.settings-bar {
+  background: var(--white);
+  border-bottom: 1px solid var(--pink-200);
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.upload-btn-label {
+  background: var(--pink-200);
+  color: var(--pink-dark);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 20px;
+  cursor: pointer;
+  border: 2px dashed var(--pink-400);
+  display: flex; align-items: center; gap: 6px;
+  transition: all 0.2s;
+}
+.upload-btn-label:hover { background: var(--pink-300); }
+#logo-file-input { display: none; }
+.settings-label {
+  font-size: 12px; color: var(--text-light); font-weight: 600;
+}
+
+/* ===== CONTAINERS ===== */
+.container {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 28px 20px 60px;
+}
+
+/* ===== CARD ===== */
+.card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: 32px 28px;
+  margin-bottom: 20px;
+  border: 1.5px solid var(--pink-200);
+  position: relative;
+  overflow: hidden;
+}
+.card::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--pink-400), var(--pink-500), var(--pink-300));
+}
+
+/* ===== WELCOME SCREEN ===== */
+.welcome-emoji { font-size: 52px; text-align: center; margin-bottom: 12px; }
+.welcome-title {
+  font-family: 'Quicksand', sans-serif;
+  font-size: 28px; font-weight: 700;
+  color: var(--pink-dark);
+  text-align: center;
+  margin-bottom: 8px;
+}
+.welcome-sub {
+  color: var(--text-mid);
+  text-align: center;
+  font-size: 15px;
+  margin-bottom: 28px;
+  line-height: 1.6;
+}
+
+.form-group { margin-bottom: 18px; }
+.form-group label {
+  display: block;
+  font-size: 13px; font-weight: 700;
+  color: var(--text-mid);
+  margin-bottom: 6px;
+  letter-spacing: 0.3px;
+}
+.form-group input, .form-group select {
+  width: 100%;
+  padding: 12px 16px;
+  border: 2px solid var(--pink-200);
+  border-radius: var(--radius-sm);
+  font-family: 'Nunito', sans-serif;
+  font-size: 15px;
+  color: var(--text-dark);
+  background: var(--pink-100);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.form-group input:focus, .form-group select:focus {
+  border-color: var(--pink-400);
+  box-shadow: 0 0 0 3px rgba(255,133,170,0.2);
+}
+.form-group select { cursor: pointer; }
+
+/* ===== LEVEL BADGE CHIPS ===== */
+.level-info {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  margin-bottom: 24px;
+}
+.level-chip {
+  background: var(--pink-100);
+  border: 1.5px solid var(--pink-300);
+  border-radius: 20px;
+  padding: 5px 12px;
+  font-size: 12px; font-weight: 700;
+  color: var(--text-mid);
+}
+.level-chip span { color: var(--pink-500); }
+
+/* ===== BUTTONS ===== */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 14px 32px;
+  border: none;
+  border-radius: 50px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 16px; font-weight: 800;
+  cursor: pointer;
+  transition: all 0.2s;
+  letter-spacing: 0.2px;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--pink-500), var(--pink-600));
+  color: white;
+  box-shadow: var(--shadow-btn);
+  width: 100%;
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(232, 52, 95, 0.45);
+}
+.btn-primary:active { transform: translateY(0); }
+.btn-secondary {
+  background: var(--pink-200);
+  color: var(--pink-dark);
+  font-size: 14px;
+  padding: 10px 22px;
+}
+.btn-secondary:hover { background: var(--pink-300); }
+.btn-outline {
+  background: transparent;
+  border: 2px solid var(--pink-400);
+  color: var(--pink-500);
+  font-size: 14px; padding: 10px 22px;
+}
+.btn-outline:hover { background: var(--pink-100); }
+
+/* ===== PROGRESS BAR ===== */
+.progress-wrap {
+  margin-bottom: 24px;
+}
+.progress-meta {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 8px;
+}
+.progress-label { font-size: 13px; color: var(--text-mid); font-weight: 700; }
+.progress-pct { font-size: 13px; color: var(--pink-500); font-weight: 800; }
+.progress-track {
+  background: var(--pink-100);
+  border-radius: 10px;
+  height: 10px;
+  overflow: hidden;
+  border: 1px solid var(--pink-200);
+}
+.progress-fill {
+  height: 100%;
+  border-radius: 10px;
+  background: linear-gradient(90deg, var(--pink-400), var(--pink-500));
+  transition: width 0.4s cubic-bezier(.4,0,.2,1);
+}
+
+/* Level indicator pill */
+.level-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: linear-gradient(135deg, var(--pink-200), var(--pink-300));
+  color: var(--pink-dark);
+  border-radius: 20px; padding: 5px 14px;
+  font-size: 13px; font-weight: 800;
+  margin-bottom: 16px;
+}
+
+/* ===== QUESTION CARD ===== */
+.question-num {
+  font-size: 12px; color: var(--text-light); font-weight: 700;
+  text-transform: uppercase; letter-spacing: 1px;
+  margin-bottom: 6px;
+}
+.question-text {
+  font-size: 20px; font-weight: 800;
+  color: var(--text-dark);
+  line-height: 1.5;
+  margin-bottom: 24px;
+}
+.question-context {
+  background: var(--pink-100);
+  border-left: 4px solid var(--pink-400);
+  padding: 10px 14px;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-size: 15px; color: var(--text-mid);
+  margin-bottom: 20px;
+  line-height: 1.6;
+}
+
+/* ===== OPTIONS ===== */
+.options-grid { display: flex; flex-direction: column; gap: 10px; }
+.option-btn {
+  display: flex; align-items: center; gap: 12px;
+  padding: 14px 18px;
+  background: var(--pink-100);
+  border: 2px solid var(--pink-200);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  font-family: 'Nunito', sans-serif;
+  font-size: 15px; font-weight: 600;
+  color: var(--text-dark);
+  text-align: left;
+  transition: all 0.2s;
+}
+.option-btn:hover:not(:disabled) {
+  background: var(--pink-200);
+  border-color: var(--pink-400);
+  transform: translateX(4px);
+}
+.option-btn.correct {
+  background: #d4f7e4; border-color: #52c97b; color: #1a6b3c;
+}
+.option-btn.wrong {
+  background: #fde8ee; border-color: #e8345f; color: #9b1c3c;
+}
+.option-btn:disabled { cursor: default; transform: none !important; }
+.option-letter {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: var(--pink-300);
+  color: var(--pink-dark);
+  font-weight: 800; font-size: 13px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.2s;
+}
+.option-btn.correct .option-letter { background: #52c97b; color: white; }
+.option-btn.wrong .option-letter { background: #e8345f; color: white; }
+
+/* ===== FEEDBACK TOAST ===== */
+.feedback-toast {
+  display: none;
+  padding: 12px 18px;
+  border-radius: var(--radius-sm);
+  font-size: 14px; font-weight: 700;
+  margin-top: 16px;
+  animation: slideIn 0.3s ease;
+}
+.feedback-toast.correct-fb { background: #d4f7e4; color: #1a6b3c; border: 1.5px solid #52c97b; }
+.feedback-toast.wrong-fb { background: #fde8ee; color: #9b1c3c; border: 1.5px solid #e8345f; }
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== NEXT BUTTON ===== */
+.next-wrap {
+  margin-top: 20px;
+  display: none;
+  justify-content: flex-end;
+}
+.next-wrap.show { display: flex; }
+
+/* ===== RESULT SCREEN ===== */
+.result-hero { text-align: center; margin-bottom: 28px; }
+.result-emoji { font-size: 64px; margin-bottom: 8px; }
+.result-level {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--pink-400), var(--pink-600));
+  color: white;
+  font-family: 'Quicksand', sans-serif;
+  font-size: 36px; font-weight: 700;
+  padding: 12px 36px;
+  border-radius: 50px;
+  box-shadow: var(--shadow-btn);
+  margin-bottom: 12px;
+}
+.result-title { font-size: 20px; color: var(--text-mid); font-weight: 700; }
+.result-score-row {
+  display: flex; justify-content: center; gap: 24px;
+  margin: 24px 0;
+  flex-wrap: wrap;
+}
+.score-box {
+  background: var(--pink-100);
+  border: 2px solid var(--pink-200);
+  border-radius: var(--radius-md);
+  padding: 14px 20px; text-align: center; min-width: 100px;
+}
+.score-box .score-num {
+  font-size: 28px; font-weight: 900; color: var(--pink-500);
+}
+.score-box .score-desc {
+  font-size: 12px; color: var(--text-light); font-weight: 700; margin-top: 2px;
+}
+
+/* Level result sections */
+.level-result-section {
+  background: var(--pink-100);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  margin-bottom: 16px;
+  border: 1.5px solid var(--pink-200);
+}
+.level-result-section h3 {
+  font-size: 15px; color: var(--pink-dark); font-weight: 800; margin-bottom: 10px;
+}
+.skill-row {
+  display: flex; align-items: center; gap: 12px; margin-bottom: 8px;
+}
+.skill-label { font-size: 13px; color: var(--text-mid); font-weight: 700; width: 120px; flex-shrink: 0; }
+.skill-bar {
+  flex: 1; height: 8px;
+  background: var(--pink-200); border-radius: 10px; overflow: hidden;
+}
+.skill-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--pink-400), var(--pink-500));
+  border-radius: 10px;
+  transition: width 0.8s ease 0.3s;
+}
+.skill-pct { font-size: 13px; font-weight: 800; color: var(--pink-500); width: 36px; text-align: right; }
+
+.recommendation-box {
+  background: linear-gradient(135deg, #fff0f5, #ffd6e7);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  border: 2px solid var(--pink-300);
+  margin-top: 16px;
+}
+.recommendation-box h3 { color: var(--pink-dark); font-size: 15px; font-weight: 800; margin-bottom: 10px; }
+.recommendation-box ul { list-style: none; }
+.recommendation-box li {
+  font-size: 14px; color: var(--text-mid); padding: 4px 0;
+  display: flex; align-items: flex-start; gap: 8px;
+}
+.recommendation-box li::before { content: '🌸'; flex-shrink: 0; }
+
+.btn-row { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-top: 24px; }
+
+/* ===== PHONICS SECTION (AA level) ===== */
+.phonics-intro {
+  background: linear-gradient(135deg, #fff0f5, #ffe4f0);
+  border-radius: var(--radius-md);
+  padding: 16px 20px;
+  margin-bottom: 16px;
+  border: 1.5px solid var(--pink-300);
+  font-size: 14px; color: var(--text-mid); line-height: 1.7;
+}
+.phonics-intro strong { color: var(--pink-dark); }
+
+/* ===== SECTION DIVIDER ===== */
+.section-divider {
+  display: flex; align-items: center; gap: 12px;
+  margin: 8px 0 20px;
+}
+.section-divider::before, .section-divider::after {
+  content: ''; flex: 1; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--pink-300), transparent);
+}
+.section-divider span {
+  font-size: 11px; color: var(--text-light); font-weight: 700;
+  text-transform: uppercase; letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+/* Floating hearts decoration */
+.floaty {
+  position: fixed;
+  pointer-events: none;
+  font-size: 18px;
+  opacity: 0;
+  animation: floatUp 3s ease-in forwards;
+  z-index: 9999;
+}
+@keyframes floatUp {
+  0% { opacity: 0.8; transform: translateY(0) rotate(0deg); }
+  100% { opacity: 0; transform: translateY(-180px) rotate(25deg); }
+}
+
+/* ===== ADAPTIVE BADGE ===== */
+.adaptive-badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  background: var(--pink-200);
+  color: var(--pink-dark);
+  font-size: 11px; font-weight: 800;
+  padding: 3px 10px; border-radius: 20px;
+  text-transform: uppercase; letter-spacing: 0.5px;
+  margin-bottom: 20px;
+}
+.adaptive-badge .dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--pink-500);
+  animation: pulse 1.2s infinite;
+}
+@keyframes pulse {
+  0%,100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.7); }
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .container { padding: 16px 12px 60px; }
+  .card { padding: 22px 16px; }
+  .question-text { font-size: 17px; }
+  .welcome-title { font-size: 22px; }
+  .result-level { font-size: 28px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<div class="site-header">
+  <div class="logo-zone">
+    <div class="logo-placeholder" id="logo-placeholder">🏠</div>
+    <img id="logo-preview-img" src="" alt="Logo">
+    <div class="header-text">
+      <h1>Cozy English House</h1>
+      <p>✨ Placement Test System ✨</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SETTINGS BAR (Logo Upload) ===== -->
+<div class="settings-bar">
+  <span class="settings-label">🖼️ อัปโหลดโลโก้สถาบัน:</span>
+  <label class="upload-btn-label" for="logo-file-input">
+    📁 เลือกไฟล์ (PNG/JPG)
+  </label>
+  <input type="file" id="logo-file-input" accept=".png,.jpg,.jpeg">
+  <span id="logo-filename" style="font-size:12px;color:var(--text-light);font-weight:600;"></span>
+</div>
+
+<!-- ===== WELCOME SCREEN ===== -->
+<div class="screen active" id="screen-welcome">
+  <div class="container">
+    <div class="card">
+      <div class="welcome-emoji">🌸</div>
+      <h2 class="welcome-title">Welcome to Placement Test</h2>
+      <p class="welcome-sub">กรอกข้อมูลของคุณ แล้วเริ่มทำแบบทดสอบเพื่อค้นหาระดับภาษาอังกฤษที่เหมาะสมที่สุดสำหรับคุณ</p>
+
+      <div class="section-divider"><span>ข้อมูลผู้เรียน</span></div>
+
+      <div class="form-group">
+        <label>👤 ชื่อ-นามสกุล</label>
+        <input type="text" id="student-name" placeholder="กรอกชื่อของคุณ..." maxlength="80">
+      </div>
+      <div class="form-group">
+        <label>🎂 อายุ</label>
+        <input type="number" id="student-age" placeholder="อายุ (ปี)" min="4" max="80">
+      </div>
+      <div class="form-group">
+        <label>🎓 ระดับการศึกษาปัจจุบัน</label>
+        <select id="student-edu">
+          <option value="">-- เลือกระดับการศึกษา --</option>
+          <option value="preschool">อนุบาล (Preschool)</option>
+          <option value="primary">ประถมศึกษา (Primary)</option>
+          <option value="secondary">มัธยมศึกษา (Secondary)</option>
+          <option value="high">มัธยมปลาย (High School)</option>
+          <option value="university">มหาวิทยาลัย (University)</option>
+          <option value="adult">ผู้ใหญ่ (Adult)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>📋 ประสบการณ์เรียนภาษาอังกฤษ</label>
+        <select id="student-exp">
+          <option value="">-- เลือก --</option>
+          <option value="none">ไม่มีประสบการณ์เลย</option>
+          <option value="beginner">เคยเรียนนิดหน่อย (ต่ำกว่า 1 ปี)</option>
+          <option value="some">เคยเรียนมาบ้าง (1-3 ปี)</option>
+          <option value="moderate">เรียนมานาน (3+ ปี)</option>
+        </select>
+      </div>
+
+      <div class="section-divider"><span>ระดับที่มีในหลักสูตร</span></div>
+      <div class="level-info">
+        <div class="level-chip"><span>AA</span> Phonics & Basics</div>
+        <div class="level-chip"><span>A1</span> Beginner</div>
+        <div class="level-chip"><span>A2</span> Elementary</div>
+        <div class="level-chip"><span>B1</span> Intermediate</div>
+        <div class="level-chip"><span>B2</span> Upper-Inter</div>
+        <div class="level-chip"><span>C1</span> Advanced</div>
+      </div>
+
+      <button class="btn btn-primary" id="start-btn" onclick="startTest()">
+        🚀 เริ่มทำแบบทดสอบ
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== TEST SCREEN ===== -->
+<div class="screen" id="screen-test">
+  <div class="container">
+    <div class="card">
+      <div class="adaptive-badge">
+        <span class="dot"></span> Adaptive Test กำลังทำงาน
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span class="progress-label" id="prog-label">ข้อที่ 1 / 20</span>
+          <span class="progress-pct" id="prog-pct">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="prog-fill" style="width:0%"></div>
+        </div>
+      </div>
+
+      <div class="level-pill" id="current-level-pill">📚 กำลังประเมิน...</div>
+
+      <div class="question-num" id="q-num">QUESTION 1</div>
+      <div class="question-context" id="q-context" style="display:none;"></div>
+      <div class="question-text" id="q-text">Loading...</div>
+
+      <div class="options-grid" id="options-container"></div>
+
+      <div class="feedback-toast" id="feedback-toast"></div>
+
+      <div class="next-wrap" id="next-wrap">
+        <button class="btn btn-primary" onclick="nextQuestion()" style="width:auto;padding:12px 36px;">
+          ต่อไป →
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== RESULT SCREEN ===== -->
+<div class="screen" id="screen-result">
+  <div class="container">
+    <div class="card">
+      <div class="result-hero">
+        <div class="result-emoji" id="result-emoji">🎉</div>
+        <div class="result-level" id="result-level">A1</div>
+        <div class="result-title" id="result-title">ผลการทดสอบของคุณ</div>
+      </div>
+
+      <div class="section-divider"><span>คะแนนสรุป</span></div>
+      <div class="result-score-row">
+        <div class="score-box">
+          <div class="score-num" id="res-correct">0</div>
+          <div class="score-desc">ตอบถูก</div>
+        </div>
+        <div class="score-box">
+          <div class="score-num" id="res-total">0</div>
+          <div class="score-desc">ข้อทั้งหมด</div>
+        </div>
+        <div class="score-box">
+          <div class="score-num" id="res-pct">0%</div>
+          <div class="score-desc">คะแนน</div>
+        </div>
+      </div>
+
+      <div class="section-divider"><span>ทักษะแต่ละด้าน</span></div>
+      <div id="skill-bars-container"></div>
+
+      <div class="recommendation-box">
+        <h3>💡 คำแนะนำสำหรับคุณ</h3>
+        <ul id="recommendations-list"></ul>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-secondary" onclick="printResult()">🖨️ พิมพ์ผล</button>
+        <button class="btn btn-outline" onclick="restartTest()">🔄 ทำใหม่อีกครั้ง</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===================================================
+// QUESTION BANK
+// ===================================================
+const questionBank = {
+
+  // === LEVEL AA: PHONICS & BASICS ===
+  AA: [
+    // Phonics - Letter sounds
+    {
+      type: "phonics",
+      text: 'Which picture starts with the sound /b/?',
+      context: '🔊 Phonics: Beginning Sounds',
+      options: ['🐱 Cat', '🐝 Bee', '🐟 Fish', '🐶 Dog'],
+      answer: 1,
+      skill: 'phonics'
+    },
+    {
+      type: "phonics",
+      text: 'Which word has the short /a/ sound?',
+      context: '🔊 Phonics: Short Vowels',
+      options: ['Bike', 'Cat', 'Kite', 'Bone'],
+      answer: 1,
+      skill: 'phonics'
+    },
+    {
+      type: "phonics",
+      text: 'Which word RHYMES with "hat"?',
+      context: '🔊 Phonics: Rhyming Words',
+      options: ['Hit', 'Hot', 'Cat', 'Hop'],
+      answer: 2,
+      skill: 'phonics'
+    },
+    {
+      type: "phonics",
+      text: 'The letter "S" makes which sound?',
+      context: '🔊 Phonics: Letter Sounds',
+      options: ['/b/', '/s/', '/m/', '/p/'],
+      answer: 1,
+      skill: 'phonics'
+    },
+    {
+      type: "phonics",
+      text: 'Which word starts with the sound /m/?',
+      context: '🔊 Phonics: Beginning Sounds',
+      options: ['Ball', 'Sun', 'Moon', 'Tree'],
+      answer: 2,
+      skill: 'phonics'
+    },
+    {
+      type: "phonics",
+      text: 'How many syllables are in "elephant"?',
+      context: '🔊 Phonics: Syllables',
+      options: ['1', '2', '3', '4'],
+      answer: 2,
+      skill: 'phonics'
+    },
+    {
+      type: "phonics",
+      text: 'Which word has the long /i/ sound like in "kite"?',
+      context: '🔊 Phonics: Long Vowels',
+      options: ['Sit', 'Bit', 'Bike', 'Big'],
+      answer: 2,
+      skill: 'phonics'
+    },
+    {
+      type: "vocab",
+      text: 'What color is a banana? 🍌',
+      options: ['Red', 'Blue', 'Yellow', 'Green'],
+      answer: 2,
+      skill: 'vocabulary'
+    },
+    {
+      type: "vocab",
+      text: 'How many legs does a dog have?',
+      options: ['Two (2)', 'Four (4)', 'Six (6)', 'Eight (8)'],
+      answer: 1,
+      skill: 'vocabulary'
+    },
+    {
+      type: "vocab",
+      text: 'What do you say when you meet someone for the first time?',
+      options: ['Goodbye!', 'See you!', 'Hello!', 'Thank you!'],
+      answer: 2,
+      skill: 'vocabulary'
+    },
+  ],
+
+  // === LEVEL A1: BEGINNER ===
+  A1: [
+    {
+      text: 'My name ___ Tom.',
+      options: ['am', 'is', 'are', 'be'],
+      answer: 1,
+      skill: 'grammar'
+    },
+    {
+      text: 'She ___ a student.',
+      options: ['am', 'are', 'is', 'be'],
+      answer: 2,
+      skill: 'grammar'
+    },
+    {
+      text: 'I ___ to school every day.',
+      options: ['go', 'goes', 'going', 'went'],
+      answer: 0,
+      skill: 'grammar'
+    },
+    {
+      text: 'What ___ your name?',
+      options: ['am', 'is', 'are', 'be'],
+      answer: 1,
+      skill: 'grammar'
+    },
+    {
+      text: 'There ___ two cats on the table.',
+      options: ['is', 'am', 'are', 'be'],
+      answer: 2,
+      skill: 'grammar'
+    },
+    {
+      text: 'Which word means the opposite of "big"?',
+      options: ['Tall', 'Fast', 'Small', 'Heavy'],
+      answer: 2,
+      skill: 'vocabulary'
+    },
+    {
+      text: 'What do you call the meal you eat in the morning?',
+      options: ['Lunch', 'Dinner', 'Breakfast', 'Snack'],
+      answer: 2,
+      skill: 'vocabulary'
+    },
+    {
+      text: 'She has ___ apple and ___ banana.',
+      options: ['a / a', 'an / a', 'the / a', 'a / the'],
+      answer: 1,
+      skill: 'grammar'
+    },
+    {
+      text: '___ you like chocolate?',
+      options: ['Are', 'Is', 'Do', 'Does'],
+      answer: 2,
+      skill: 'grammar'
+    },
+    {
+      text: 'It is ___ Sunday. The shops are closed.',
+      options: ['a', 'an', 'the', '—'],
+      answer: 3,
+      skill: 'grammar'
+    },
+  ],
+
+  // === LEVEL A2: ELEMENTARY ===
+  A2: [
+    {
+      text: 'She ___ TV when I called her.',
+      options: ['watches', 'watched', 'was watching', 'is watching'],
+      answer: 2,
+      skill: 'grammar'
+    },
+    {
+      text: 'I ___ to Paris twice.',
+      options: ['went', 'have been', 'go', 'was going'],
+      answer: 1,
+      skill: 'grammar'
+    },
+    {
+      text: 'They ___ English for 3 years.',
+      options: ['study', 'studied', 'have studied', 'are study'],
+      answer: 2,
+      skill: 'grammar'
+    },
+    {
+      text: 'He is ___ than his brother.',
+      options: ['tall', 'more tall', 'taller', 'tallest'],
+      answer: 2,
+      skill: 'grammar'
+    },
+    {
+      text: 'Which sentence is correct?',
+      options: [
+        'She don\'t like coffee.',
+        'She doesn\'t likes coffee.',
+        'She doesn\'t like coffee.',
+        'She not like coffee.'
+      ],
+      answer: 2,
+      skill: 'grammar'
+    },
+    {
+      text: 'The train ___ at 8 AM tomorrow.',
+      options: ['leave', 'leaves', 'is leaving', 'left'],
+      answer: 2,
+      skill: 'grammar'
+    },
+    {
+      text: 'What does "exhausted" mean?',
+      options: ['Very happy', 'Very tired', 'Very hungry', 'Very cold'],
+      answer: 1,
+      skill: 'vocabulary'
+    },
+    {
+      text: 'I ___ finish this if you help me.',
+      options: ['can', 'can\'t', 'could', 'couldn\'t'],
+      answer: 0,
+      skill: 'grammar'
+    },
+    {
+      text: 'We arrived ___ the station at noon.',
+      options: ['in', 'on', 'at', 'by'],
+      answer: 2,
+      skill: 'grammar'
+    },
+    {
+      text: 'She ___ born in Bangkok.',
+      options: ['is', 'was', 'were', 'has'],
+      answer: 1,
+      skill: 'grammar'
+    },
+  ],
+
+  // === LEVEL B1: INTERMEDIATE ===
+  B1: [
+    {
+      text: 'If I ___ you, I would apologize.',
+      options: ['am', 'was', 'were', 'will be'],
+      answer: 2,
+      skill: 'grammar'
+    },
+    {
+      text: 'The report ___ by the manager yesterday.',
+      options: ['wrote', 'was written', 'has written', 'is writing'],
+      answer: 1,
+      skill: 'grammar'
+    },
+    {
+      text: 'She asked me where I ___ from.',
+      options: ['come', 'came', 'comes', 'coming'],
+      answer: 1,
+      skill: 'grammar'
+    },
+    {
+      text: 'Despite ___ hard, he failed the exam.',
+      options: ['study', 'studied', 'studying', 'to study'],
+      answer: 2,
+      skill: 'grammar'
+    },
+    {
+      text: 'What is the best synonym for "ambiguous"?',
+      options: ['Clear', 'Uncertain', 'Simple', 'Bright'],
+      answer: 1,
+      skill: 'vocabulary'
+    },
+    {
+      text: 'By the time she arrived, we ___ eating.',
+      options: ['finished', 'have finished', 'had finished', 'finish'],
+      answer: 2,
+      skill: 'grammar'
+    },
+    {
+      text: 'He suggested ___ the meeting until next week.',
+      options: ['postpone', 'to postpone', 'postponing', 'postponed'],
+      answer: 2,
+      skill: 'grammar'
+    },
+    {
+      text: '"I wish I ___ speak French," she said.',
+      options: ['can', 'could', 'will', 'am able to'],
+      answer: 1,
+      skill: 'grammar'
+    },
+    {
+      text: 'What does "perseverance" mean?',
+      options: ['Giving up easily', 'Continuing despite difficulty', 'Being very angry', 'Feeling confused'],
+      answer: 1,
+      skill: 'vocabulary'
+    },
+    {
+      text: 'The more you practice, ___ you become.',
+      options: ['the better', 'the more better', 'better', 'more good'],
+      answer: 0,
+      skill: 'grammar'
+    },
+  ],
+
+  // === LEVEL B2: UPPER-INTERMEDIATE ===
+  B2: [
+    {
+      text: 'Had she studied harder, she ___ the exam.',
+      options: ['would pass', 'would have passed', 'will pass', 'had passed'],
+      answer: 1,
+      skill: 'grammar'
+    },
+    {
+      text: 'The phenomenon ___ to as "social media fatigue" is increasingly common.',
+      options: ['refers', 'referred', 'referring', 'is referred'],
+      answer: 1,
+      skill: 'grammar'
+    },
+    {
+      text: 'What does "exacerbate" mean?',
+      options: ['To improve', 'To make worse', 'To resolve', 'To ignore'],
+      answer: 1,
+      skill: 'vocabulary'
+    },
+    {
+      text: 'Not only ___ the presentation, but she also answered every question.',
+      options: [
+        'she delivered',
+        'did she deliver',
+        'she did deliver',
+        'had she delivered'
+      ],
+      answer: 1,
+      skill: 'grammar'
+    },
+    {
+      text: 'Choose the word that best fits: The government has ___ strict regulations on carbon emissions.',
+      options: ['imposed', 'proposed', 'supposed', 'exposed'],
+      answer: 0,
+      skill: 'vocabulary'
+    },
+    {
+      text: 'It is high time the company ___ its data privacy policies.',
+      options: ['updates', 'updated', 'has updated', 'will update'],
+      answer: 1,
+      skill: 'grammar'
+    },
+    {
+      text: 'Which is the correct use of the subjunctive?',
+      options: [
+        'I insist that he comes on time.',
+        'I insist that he come on time.',
+        'I insist that he will come on time.',
+        'I insist that he came on time.'
+      ],
+      answer: 1,
+      skill: 'grammar'
+    },
+    {
+      text: '"Ubiquitous" most closely means:',
+      options: ['Rare and precious', 'Present everywhere', 'Slow moving', 'Deeply hidden'],
+      answer: 1,
+      skill: 'vocabulary'
+    },
+    {
+      text: 'The results were ___ — far beyond what the team had expected.',
+      options: ['predictable', 'mundane', 'unprecedented', 'negligible'],
+      answer: 2,
+      skill: 'vocabulary'
+    },
+    {
+      text: 'The artist, ___ work had been rejected repeatedly, finally won the prize.',
+      options: ['who', 'whose', 'whom', 'which'],
+      answer: 1,
+      skill: 'grammar'
+    },
+  ],
+
+  // === LEVEL C1: ADVANCED ===
+  C1: [
+    {
+      text: 'The senator\'s speech, while ___ in rhetoric, lacked substantive policy proposals.',
+      options: ['deficient', 'redundant', 'replete', 'sparse'],
+      answer: 2,
+      skill: 'vocabulary'
+    },
+    {
+      text: 'Scarcely ___ the building when the fire alarm sounded.',
+      options: [
+        'she had entered',
+        'had she entered',
+        'she entered',
+        'did she enter'
+      ],
+      answer: 1,
+      skill: 'grammar'
+    },
+    {
+      text: '"Perspicacious" most nearly means:',
+      options: ['Stubborn', 'Perceptive', 'Exhausted', 'Generous'],
+      answer: 1,
+      skill: 'vocabulary'
+    },
+    {
+      text: 'The data ___ that a paradigm shift is imminent in the field.',
+      context: 'Academic Writing Context',
+      options: ['infer', 'infers', 'suggests', 'suggest'],
+      answer: 2,
+      skill: 'grammar'
+    },
+    {
+      text: 'Which word means "to secretly plan something harmful"?',
+      options: ['Conspire', 'Inspire', 'Admire', 'Require'],
+      answer: 0,
+      skill: 'vocabulary'
+    },
+    {
+      text: 'What is the tone of: "The chairman\'s obsequious behavior toward investors bordered on sycophancy."',
+      options: ['Admiring', 'Critical', 'Neutral', 'Sympathetic'],
+      answer: 1,
+      skill: 'reading'
+    },
+    {
+      text: 'Choose the most academic phrasing:',
+      options: [
+        'The results show a big change.',
+        'The findings indicate a significant transformation.',
+        'We saw things change a lot.',
+        'Changes happened because of the study.'
+      ],
+      answer: 1,
+      skill: 'writing'
+    },
+    {
+      text: '"Equivocate" means to:',
+      options: [
+        'Speak with equal volume',
+        'Be deliberately vague or ambiguous',
+        'Disagree strongly',
+        'Support both sides equally'
+      ],
+      answer: 1,
+      skill: 'vocabulary'
+    },
+    {
+      text: 'The passive construction "It has been argued that..." is used primarily to:',
+      options: [
+        'Show personal opinion',
+        'Increase word count',
+        'Create academic distance from claims',
+        'Express future possibility'
+      ],
+      answer: 2,
+      skill: 'writing'
+    },
+    {
+      text: 'Choose the sentence with correct parallel structure:',
+      options: [
+        'She likes reading, to swim, and dance.',
+        'She likes reading, swimming, and to dance.',
+        'She likes reading, swimming, and dancing.',
+        'She likes to read, swimming, and dance.'
+      ],
+      answer: 2,
+      skill: 'grammar'
+    },
+  ]
+};
+
+// ===================================================
+// ADAPTIVE TEST ENGINE
+// ===================================================
+let studentInfo = {};
+let adaptiveState = {
+  currentLevel: 'A1',
+  levelOrder: ['AA', 'A1', 'A2', 'B1', 'B2', 'C1'],
+  questionsPerLevel: 4,
+  correctInLevel: 0,
+  totalAsked: 0,
+  totalCorrect: 0,
+  askedQuestions: {},   // level -> [indices used]
+  levelResults: {},     // level -> {correct, total}
+  skillResults: {},     // skill -> {correct, total}
+  history: [],
+  maxQuestions: 20,
+  done: false
+};
+
+function initAdaptive() {
+  const exp = studentInfo.experience;
+  if (exp === 'none') adaptiveState.currentLevel = 'AA';
+  else if (exp === 'beginner') adaptiveState.currentLevel = 'A1';
+  else if (exp === 'some') adaptiveState.currentLevel = 'A2';
+  else adaptiveState.currentLevel = 'B1';
+
+  adaptiveState.levelOrder.forEach(lvl => {
+    adaptiveState.askedQuestions[lvl] = [];
+    adaptiveState.levelResults[lvl] = { correct: 0, total: 0 };
+  });
+  adaptiveState.skillResults = {};
+}
+
+function getRandomQuestion(level) {
+  const pool = questionBank[level];
+  const used = adaptiveState.askedQuestions[level];
+  const available = pool.map((_, i) => i).filter(i => !used.includes(i));
+  if (available.length === 0) return null;
+  const idx = available[Math.floor(Math.random() * available.length)];
+  adaptiveState.askedQuestions[level].push(idx);
+  return { ...pool[idx], _level: level, _idx: idx };
+}
+
+function getCurrentQuestion() {
+  return getRandomQuestion(adaptiveState.currentLevel);
+}
+
+// ===================================================
+// UI FUNCTIONS
+// ===================================================
+let currentQuestion = null;
+let answered = false;
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('screen-' + id).classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+function startTest() {
+  const name = document.getElementById('student-name').value.trim();
+  const age = document.getElementById('student-age').value;
+  const edu = document.getElementById('student-edu').value;
+  const exp = document.getElementById('student-exp').value;
+
+  if (!name) { alert('กรุณากรอกชื่อของคุณ 😊'); return; }
+  if (!edu) { alert('กรุณาเลือกระดับการศึกษา 📚'); return; }
+  if (!exp) { alert('กรุณาเลือกประสบการณ์ภาษาอังกฤษ 🌟'); return; }
+
+  studentInfo = { name, age, edu, experience: exp };
+  Object.assign(adaptiveState, {
+    currentLevel: 'A1', correctInLevel: 0, totalAsked: 0,
+    totalCorrect: 0, askedQuestions: {}, levelResults: {},
+    skillResults: {}, history: [], done: false
+  });
+  initAdaptive();
+  showScreen('test');
+  loadNextQuestion();
+}
+
+function loadNextQuestion() {
+  if (adaptiveState.totalAsked >= adaptiveState.maxQuestions) {
+    showResults();
+    return;
+  }
+
+  currentQuestion = getCurrentQuestion();
+  if (!currentQuestion) {
+    // No more questions at this level, move on
+    adjustLevel(false);
+    currentQuestion = getCurrentQuestion();
+    if (!currentQuestion) { showResults(); return; }
+  }
+
+  answered = false;
+  renderQuestion(currentQuestion);
+}
+
+function renderQuestion(q) {
+  const n = adaptiveState.totalAsked + 1;
+  const total = adaptiveState.maxQuestions;
+  const pct = Math.round((n - 1) / total * 100);
+
+  document.getElementById('prog-label').textContent = `ข้อที่ ${n} / ${total}`;
+  document.getElementById('prog-pct').textContent = pct + '%';
+  document.getElementById('prog-fill').style.width = pct + '%';
+
+  const lvlNames = { AA:'🎵 AA – Phonics', A1:'⭐ A1 – Beginner', A2:'⭐⭐ A2 – Elementary', B1:'🌟 B1 – Intermediate', B2:'💫 B2 – Upper-Inter', C1:'✨ C1 – Advanced' };
+  document.getElementById('current-level-pill').textContent = lvlNames[q._level] || q._level;
+  document.getElementById('q-num').textContent = `QUESTION ${n}`;
+  document.getElementById('q-text').textContent = q.text;
+
+  const ctxEl = document.getElementById('q-context');
+  if (q.context) {
+    ctxEl.style.display = 'block';
+    ctxEl.textContent = q.context;
+  } else {
+    ctxEl.style.display = 'none';
+  }
+
+  const opts = document.getElementById('options-container');
+  opts.innerHTML = '';
+  const letters = ['A', 'B', 'C', 'D'];
+  q.options.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn';
+    btn.innerHTML = `<span class="option-letter">${letters[i]}</span>${opt}`;
+    btn.onclick = () => selectAnswer(i, btn);
+    opts.appendChild(btn);
+  });
+
+  document.getElementById('feedback-toast').style.display = 'none';
+  document.getElementById('next-wrap').classList.remove('show');
+}
+
+function selectAnswer(selectedIdx, btn) {
+  if (answered) return;
+  answered = true;
+
+  const q = currentQuestion;
+  const correct = selectedIdx === q.answer;
+  const allBtns = document.querySelectorAll('.option-btn');
+
+  allBtns.forEach((b, i) => {
+    b.disabled = true;
+    if (i === q.answer) b.classList.add('correct');
+  });
+  if (!correct) btn.classList.add('wrong');
+
+  // Update stats
+  adaptiveState.totalAsked++;
+  const lvl = q._level;
+  adaptiveState.levelResults[lvl].total++;
+  const skill = q.skill || 'grammar';
+  if (!adaptiveState.skillResults[skill]) adaptiveState.skillResults[skill] = { correct: 0, total: 0 };
+  adaptiveState.skillResults[skill].total++;
+
+  if (correct) {
+    adaptiveState.totalCorrect++;
+    adaptiveState.correctInLevel++;
+    adaptiveState.levelResults[lvl].correct++;
+    adaptiveState.skillResults[skill].correct++;
+    spawnFloaties(btn);
+  }
+  adaptiveState.history.push({ q, selected: selectedIdx, correct });
+
+  // Feedback
+  const toast = document.getElementById('feedback-toast');
+  toast.style.display = 'block';
+  if (correct) {
+    toast.className = 'feedback-toast correct-fb';
+    const msgs = ['🎉 ถูกต้อง! เก่งมากเลย!', '✅ ยอดเยี่ยม! ตอบถูกต้อง!', '🌸 สุดยอด! ไปต่อเลย!'];
+    toast.textContent = msgs[Math.floor(Math.random() * msgs.length)];
+  } else {
+    toast.className = 'feedback-toast wrong-fb';
+    toast.textContent = `❌ คำตอบที่ถูกคือ: "${q.options[q.answer]}"`;
+  }
+
+  // Adaptive logic: check if should change level
+  const asked = adaptiveState.levelResults[lvl].total;
+  if (asked >= adaptiveState.questionsPerLevel) {
+    const pct = adaptiveState.levelResults[lvl].correct / asked;
+    if (pct >= 0.75) adjustLevel(true);      // go up
+    else if (pct < 0.5) adjustLevel(false);  // go down
+    adaptiveState.correctInLevel = 0;
+  }
+
+  document.getElementById('next-wrap').classList.add('show');
+}
+
+function adjustLevel(up) {
+  const order = adaptiveState.levelOrder;
+  const idx = order.indexOf(adaptiveState.currentLevel);
+  if (up && idx < order.length - 1) {
+    adaptiveState.currentLevel = order[idx + 1];
+  } else if (!up && idx > 0) {
+    adaptiveState.currentLevel = order[idx - 1];
+  }
+}
+
+function nextQuestion() {
+  document.getElementById('next-wrap').classList.remove('show');
+  loadNextQuestion();
+}
+
+// ===================================================
+// RESULTS
+// ===================================================
+function computeFinalLevel() {
+  const lr = adaptiveState.levelResults;
+  const order = adaptiveState.levelOrder;
+  let best = 'AA';
+  for (let i = order.length - 1; i >= 0; i--) {
+    const lvl = order[i];
+    if (lr[lvl] && lr[lvl].total > 0) {
+      const pct = lr[lvl].correct / lr[lvl].total;
+      if (pct >= 0.6) { best = lvl; break; }
+    }
+  }
+  return best;
+}
+
+function showResults() {
+  const level = computeFinalLevel();
+  const total = adaptiveState.totalAsked;
+  const correct = adaptiveState.totalCorrect;
+  const pct = total > 0 ? Math.round(correct / total * 100) : 0;
+
+  const emojis = { AA:'🌱', A1:'⭐', A2:'⭐⭐', B1:'🌟', B2:'💫', C1:'✨' };
+  const labels = { AA:'AA – Phonics & Basics', A1:'A1 – Beginner', A2:'A2 – Elementary', B1:'B1 – Intermediate', B2:'B2 – Upper-Intermediate', C1:'C1 – Advanced' };
+
+  document.getElementById('result-emoji').textContent = emojis[level] || '🎉';
+  document.getElementById('result-level').textContent = level;
+  document.getElementById('result-title').textContent = `${studentInfo.name} — ${labels[level]}`;
+  document.getElementById('res-correct').textContent = correct;
+  document.getElementById('res-total').textContent = total;
+  document.getElementById('res-pct').textContent = pct + '%';
+
+  // Skill bars
+  const skillLabels = { phonics:'🔊 Phonics', grammar:'📝 Grammar', vocabulary:'📖 Vocabulary', reading:'📚 Reading', writing:'✍️ Writing' };
+  const sc = document.getElementById('skill-bars-container');
+  sc.innerHTML = '';
+  const sr = adaptiveState.skillResults;
+  Object.keys(sr).forEach(skill => {
+    const { correct: c, total: t } = sr[skill];
+    const p = t > 0 ? Math.round(c / t * 100) : 0;
+    sc.innerHTML += `
+      <div class="skill-row">
+        <div class="skill-label">${skillLabels[skill] || skill}</div>
+        <div class="skill-bar"><div class="skill-fill" style="width:${p}%"></div></div>
+        <div class="skill-pct">${p}%</div>
+      </div>`;
+  });
+
+  // Recommendations
+  const recs = {
+    AA: ['เรียน Phonics ตั้งแต่ต้น: เสียงตัวอักษร A-Z', 'ฝึกจดจำคำศัพท์พื้นฐาน 300 คำ', 'ฝึกฟังและพูดคำง่ายๆ ในชีวิตประจำวัน', 'แนะนำระดับ: Cozy English AA (Phonics Course)'],
+    A1: ['ฝึก Grammar พื้นฐาน: To be, Present Simple', 'เรียนรู้คำศัพท์ 500–700 คำ', 'ฝึกแนะนำตัวเองเป็นภาษาอังกฤษ', 'แนะนำระดับ: Cozy English A1 Beginner'],
+    A2: ['ฝึก Tenses หลัก: Past, Present Perfect', 'เรียน Comparatives & Superlatives', 'ฝึกอ่านบทความสั้นง่ายๆ', 'แนะนำระดับ: Cozy English A2 Elementary'],
+    B1: ['ฝึก Conditionals (Type 1, 2)', 'เรียน Passive Voice', 'ฝึกเขียน Paragraph ง่ายๆ', 'แนะนำระดับ: Cozy English B1 Intermediate'],
+    B2: ['ฝึก Advanced Grammar: Inversion, Subjunctive', 'อ่าน Authentic texts: News, Articles', 'ฝึกเขียน Essay', 'แนะนำระดับ: Cozy English B2 Upper-Intermediate'],
+    C1: ['ศึกษา Academic Writing อย่างละเอียด', 'ฝึก Advanced Vocabulary & Collocations', 'อ่าน Academic Journals & Research papers', 'แนะนำระดับ: Cozy English C1 Advanced']
+  };
+
+  const recList = document.getElementById('recommendations-list');
+  recList.innerHTML = (recs[level] || []).map(r => `<li>${r}</li>`).join('');
+
+  // Save to localStorage
+  const record = { name: studentInfo.name, level, score: pct, date: new Date().toLocaleDateString('th-TH'), correct, total };
+  const history = JSON.parse(localStorage.getItem('ceh_results') || '[]');
+  history.push(record);
+  localStorage.setItem('ceh_results', JSON.stringify(history.slice(-50)));
+
+  showScreen('result');
+}
+
+function restartTest() {
+  document.getElementById('student-name').value = '';
+  document.getElementById('student-age').value = '';
+  document.getElementById('student-edu').value = '';
+  document.getElementById('student-exp').value = '';
+  showScreen('welcome');
+}
+
+function printResult() {
+  window.print();
+}
+
+// ===================================================
+// LOGO UPLOAD
+// ===================================================
+document.getElementById('logo-file-input').addEventListener('change', function(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const validTypes = ['image/png', 'image/jpeg', 'image/jpg'];
+  if (!validTypes.includes(file.type)) {
+    alert('รองรับเฉพาะไฟล์ .PNG และ .JPG เท่านั้น');
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = function(ev) {
+    const imgEl = document.getElementById('logo-preview-img');
+    const placeholder = document.getElementById('logo-placeholder');
+    imgEl.src = ev.target.result;
+    imgEl.style.display = 'block';
+    placeholder.style.display = 'none';
+    document.getElementById('logo-filename').textContent = '✅ ' + file.name;
+    localStorage.setItem('ceh_logo', ev.target.result);
+  };
+  reader.readAsDataURL(file);
+});
+
+// Restore saved logo
+window.addEventListener('load', function() {
+  const saved = localStorage.getItem('ceh_logo');
+  if (saved) {
+    const imgEl = document.getElementById('logo-preview-img');
+    imgEl.src = saved;
+    imgEl.style.display = 'block';
+    document.getElementById('logo-placeholder').style.display = 'none';
+    document.getElementById('logo-filename').textContent = '✅ โลโก้จากการบันทึก';
+  }
+});
+
+// ===================================================
+// FLOATY HEARTS (celebration)
+// ===================================================
+function spawnFloaties(btn) {
+  const rect = btn.getBoundingClientRect();
+  const emojis = ['💖', '⭐', '🌸', '✨', '💕'];
+  for (let i = 0; i < 3; i++) {
+    setTimeout(() => {
+      const el = document.createElement('span');
+      el.className = 'floaty';
+      el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      el.style.left = (rect.left + Math.random() * rect.width) + 'px';
+      el.style.top = (rect.top + window.scrollY) + 'px';
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 3000);
+    }, i * 150);
+  }
+}
+</script>
+</body>
+</html>
